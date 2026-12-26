@@ -1,0 +1,310 @@
+(function (global) {
+  const GB = (global.GB = global.GB || {});
+
+  GB.BLOCK_STYLES = [
+    {
+      id: "crystal",
+      badge: "PBR",
+      accent: "#38bdf8",
+      preview: ["#22d3ee", "#10b981", "#3b82f6"],
+      name: { ru: "Кристалл", en: "Gem Crystal", es: "Cristal" },
+      desc: { ru: "Гранёные самоцветы и хрустальный звон", en: "Faceted gemstones & temple chimes", es: "Gemas talladas y campanas de cristal" },
+      sfxTag: { ru: "Хрусталь и камень", en: "Crystal & Stone", es: "Cristal y piedra" }
+    },
+    {
+      id: "matte",
+      badge: "SATIN",
+      accent: "#f59e0b",
+      preview: ["#fb923c", "#2dd4bf", "#a78bfa"],
+      name: { ru: "Мягкий мат", en: "Velvet Matte", es: "Mate Suave" },
+      desc: { ru: "Матовая керамика и тёплая маримба", en: "Velvet ceramic & warm wood marimba", es: "Cerámica mate y marimba cálida" },
+      sfxTag: { ru: "Маримба и дерево", en: "Warm Marimba", es: "Marimba cálida" }
+    },
+    {
+      id: "gloss",
+      badge: "GLOSS",
+      accent: "#f43f5e",
+      preview: ["#fb7185", "#38bdf8", "#a3e635"],
+      name: { ru: "Глянец", en: "Liquid Gloss", es: "Brillo Lacado" },
+      desc: { ru: "Зеркальный лак, блики и поп-звуки", en: "Mirror enamel sheen & bubbly pops", es: "Esmalte brillante y burbujas" },
+      sfxTag: { ru: "Пузырьки и стекло", en: "Bubble Glass", es: "Burbujas y vidrio" }
+    },
+    {
+      id: "metallic",
+      badge: "FORGE",
+      accent: "#fbbf24",
+      preview: ["#f59e0b", "#94a3b8", "#38bdf8"],
+      name: { ru: "Металлик", en: "Forged Metal", es: "Metálico" },
+      desc: { ru: "Шлифованный титан, золото и стальной звон", en: "Brushed gold & titanium with steel chimes", es: "Titanio y oro cepillado con gong" },
+      sfxTag: { ru: "Сталь и звон", en: "Steel & Anvil", es: "Acero y metal" }
+    },
+    {
+      id: "candy",
+      badge: "SWEET",
+      accent: "#ec4899",
+      preview: ["#f472b6", "#fde047", "#67e8f9"],
+      name: { ru: "Карамель", en: "Sweet Candy", es: "Caramelo" },
+      desc: { ru: "Полосатые леденцы, глазурь и колокольчики", en: "Peppermint swirls, frosting & glockenspiel", es: "Caramelos, chispas y campanitas" },
+      sfxTag: { ru: "Леденцы и глокен", en: "Candy Pop", es: "Caramelo pop" }
+    },
+    {
+      id: "scifi",
+      badge: "NEON",
+      accent: "#06b6d4",
+      preview: ["#06b6d4", "#d946ef", "#22c55e"],
+      name: { ru: "Кибер Sci-Fi", en: "Sci-Fi Neon", es: "Ciencia Ficción" },
+      desc: { ru: "Карбон, голограммы и лазерный синт", en: "Carbon holo-cores & laser synth FX", es: "Carbono neón y láser futurista" },
+      sfxTag: { ru: "Лазеры и синт", en: "Cyber Synth", es: "Sintetizador" }
+    },
+    {
+      id: "animals",
+      badge: "CUTE",
+      accent: "#fb923c",
+      preview: ["#fbbf24", "#fb7185", "#4ade80"],
+      name: { ru: "Зверята", en: "Cute Animals", es: "Animalitos" },
+      desc: { ru: "Весёлые мордочки щенков, котиков и панд", en: "Playful puppy, kitty & bear toy blocks", es: "Cachorros, gatitos y ositos" },
+      sfxTag: { ru: "Игрушки и калимба", en: "Playful Kalimba", es: "Kalimba alegre" }
+    },
+    {
+      id: "icecream",
+      badge: "CREAM",
+      accent: "#f472b6",
+      preview: ["#f9a8d4", "#6ee7b7", "#fde68a"],
+      name: { ru: "Мороженое", en: "Ice Cream", es: "Helado" },
+      desc: { ru: "Вафельный рожок, крем, посыпка и челеста", en: "Waffle cone, melted scoops & celesta", es: "Cono de waffle, crema y celesta" },
+      sfxTag: { ru: "Хруст и челеста", en: "Frosty Celesta", es: "Celesta helada" }
+    }
+  ];
+
+  GB.getBlockStyle = function (id) {
+    return GB.BLOCK_STYLES.find((s) => s.id === id) || GB.BLOCK_STYLES[0];
+  };
+
+  GB.I18N = {
+    ru: {
+      code: "ru",
+      shortCode: "RU",
+      nativeName: "Русский",
+      gameTitle: "Гравитация Блоков",
+      subtitle: "Команда Санти • 3D",
+      level: "Уровень {n}",
+      xpLevel: "Опыт",
+      xpShort: "{n} XP",
+      moreToComplete: "Ещё {n} до нового уровня",
+      levelCompleteBanner: "Уровень {n} пройден!",
+      multiplier: "×{n}",
+      multiplierLabel: "Множитель",
+      score: "Счёт",
+      bestScore: "Рекорд",
+      hold: "Запас",
+      missions: "Задания",
+      useGravityCharge: "Заряд гравитации",
+      chargeGravityHint: "Собери алмазы для заряда",
+      menu: "Меню",
+      worlds: "Миры",
+      styles: "Блоки",
+      chooseWorld: "Миры и кубки",
+      selectCup: "12 миров в 3 кубках — как в Mario Kart",
+      chooseStyle: "Стиль блоков и звуки",
+      selectStyleHint: "Выбери материал, дизайн и тематический звук",
+      language: "Язык",
+      audio: "Звук",
+      sfx: "Эффекты темы",
+      music: "Музыка",
+      musicCup: "Оркестр",
+      musicSanti: "Санти",
+      musicOff: "Выкл",
+      on: "Вкл",
+      off: "Выкл",
+      newGame: "Новая игра",
+      continueGame: "Продолжить",
+      howToPlay: "Правила",
+      fullscreen: "Экран",
+      close: "Готово",
+      activeWorld: "Активен",
+      activeStyle: "Выбран",
+      currentSetup: "Текущий мир и стиль",
+      gameOverTitle: "Ходы закончились",
+      gameOverBody: "Отличная партия! Попробуешь побить рекорд?",
+      tryAgain: "Сыграть ещё раз",
+      comboDouble: "ДВОЙНАЯ ЛИНИЯ!",
+      comboTriple: "ТРОЙНАЯ ЛИНИЯ!",
+      comboMega: "МЕГА-КОМБО ×{n}!",
+      cascadeCallout: "КАСКАД ×{n}!",
+      gravityActivated: "ГРАВИТАЦИЯ!",
+      bombBlast: "ВЗРЫВ БОМБЫ!",
+      missionDone: "Задание выполнено! +{xp} XP",
+      levelUpToast: "Уровень {n}! +{xp} XP",
+      ruleCards: [
+        { icon: "drag", title: "Ставь фигуры", text: "Перетаскивай любые из 3 фигур на поле 10×10 без вращения." },
+        { icon: "clear", title: "Очищай линии", text: "Полные строки и столбцы исчезают, увеличивая множитель." },
+        { icon: "hold", title: "Слот «Запас»", text: "Отложи неудобную фигуру в синий алтарь и поменяй её в любой момент." },
+        { icon: "gem", title: "Алмазы и уровни", text: "Очищай блоки с алмазами, чтобы повышать уровень и заряжать Гравитацию." },
+        { icon: "gravity", title: "Заряд гравитации", text: "Обрушь все висящие блоки вниз золотой волной для мощных каскадов!" },
+        { icon: "special", title: "Лозы и бомбы", text: "Лозы держат блок на месте (очисти дважды). Бомбы взрывают область 3×3!" }
+      ],
+      missionTypes: {
+        clear_lines: "Очисти {target} линий",
+        collect_gems: "Собери {target} алмазов",
+        double_clear: "Очисти 2+ линии за ход ({target}×)",
+        use_gravity: "Используй гравитацию ({target}×)",
+        score_points: "Набери {target} очков",
+        clear_vines: "Очисти {target} блоков с лозами"
+      }
+    },
+    en: {
+      code: "en",
+      shortCode: "EN",
+      nativeName: "English",
+      gameTitle: "Gravity Blocks",
+      subtitle: "Team Santi • 3D",
+      level: "Level {n}",
+      xpLevel: "XP",
+      xpShort: "{n} XP",
+      moreToComplete: "{n} more to level up",
+      levelCompleteBanner: "Level {n} Complete!",
+      multiplier: "×{n}",
+      multiplierLabel: "Multiplier",
+      score: "Score",
+      bestScore: "Best",
+      hold: "Hold",
+      missions: "Missions",
+      useGravityCharge: "Gravity Charge",
+      chargeGravityHint: "Collect jewels to charge",
+      menu: "Menu",
+      worlds: "Worlds",
+      styles: "Blocks",
+      chooseWorld: "Worlds & Cups",
+      selectCup: "12 handcrafted worlds across 3 Grand Cups",
+      chooseStyle: "Block Style & Theme SFX",
+      selectStyleHint: "Pick your 3D finish, motif & matching sound pack",
+      language: "Language",
+      audio: "Audio",
+      sfx: "Themed Sound FX",
+      music: "Music",
+      musicCup: "Orchestra",
+      musicSanti: "Santi",
+      musicOff: "Off",
+      on: "On",
+      off: "Off",
+      newGame: "New Game",
+      continueGame: "Resume Game",
+      howToPlay: "How to Play",
+      fullscreen: "Fullscreen",
+      close: "Done",
+      activeWorld: "Playing",
+      activeStyle: "Active",
+      currentSetup: "Current World & Finish",
+      gameOverTitle: "No More Moves",
+      gameOverBody: "Awesome run! Ready to beat your high score?",
+      tryAgain: "Play Again",
+      comboDouble: "DOUBLE CLEAR!",
+      comboTriple: "TRIPLE CLEAR!",
+      comboMega: "MEGA COMBO ×{n}!",
+      cascadeCallout: "CASCADE ×{n}!",
+      gravityActivated: "GRAVITY WAVE!",
+      bombBlast: "BOMB BLAST!",
+      missionDone: "Mission Complete! +{xp} XP",
+      levelUpToast: "Level {n}! +{xp} XP",
+      ruleCards: [
+        { icon: "drag", title: "Drag & Drop", text: "Place any of the 3 pieces onto the 10×10 board (no rotation)." },
+        { icon: "clear", title: "Clear Lines", text: "Fill full rows or columns to shatter blocks and climb your multiplier." },
+        { icon: "hold", title: "Hold Altar", text: "Stash or swap a piece in the glowing blue Hold slot anytime." },
+        { icon: "gem", title: "Collect Jewels", text: "Clear diamond blocks to fill the level bar and charge Gravity." },
+        { icon: "gravity", title: "Gravity Wave", text: "Pull every floating block downward to spark chain-reaction cascades!" },
+        { icon: "special", title: "Vines & Bombs", text: "Vines lock blocks in place (clear twice); Bombs blast a 3×3 zone!" }
+      ],
+      missionTypes: {
+        clear_lines: "Clear {target} lines",
+        collect_gems: "Collect {target} jewels",
+        double_clear: "Clear 2+ lines at once ({target}×)",
+        use_gravity: "Use Gravity Charge ({target}×)",
+        score_points: "Earn {target} points",
+        clear_vines: "Clear {target} vine blocks"
+      }
+    },
+    es: {
+      code: "es",
+      shortCode: "ES",
+      nativeName: "Español",
+      gameTitle: "Gravity Blocks",
+      subtitle: "Equipo Santi • 3D",
+      level: "Nivel {n}",
+      xpLevel: "XP",
+      xpShort: "{n} XP",
+      moreToComplete: "Faltan {n} para subir",
+      levelCompleteBanner: "¡Nivel {n} completado!",
+      multiplier: "×{n}",
+      multiplierLabel: "Multiplicador",
+      score: "Puntos",
+      bestScore: "Récord",
+      hold: "Reserva",
+      missions: "Misiones",
+      useGravityCharge: "Carga de Gravedad",
+      chargeGravityHint: "Recoge joyas para cargar",
+      menu: "Menú",
+      worlds: "Mundos",
+      styles: "Bloques",
+      chooseWorld: "Mundos y Copas",
+      selectCup: "12 mundos en 3 Copas estilo Mario Kart",
+      chooseStyle: "Estilo de bloques y sonido",
+      selectStyleHint: "Elige material 3D, diseño y efectos temáticos",
+      language: "Idioma",
+      audio: "Audio",
+      sfx: "Efectos temáticos",
+      music: "Música",
+      musicCup: "Orquesta",
+      musicSanti: "Santi",
+      musicOff: "No",
+      on: "Sí",
+      off: "No",
+      newGame: "Nueva partida",
+      continueGame: "Continuar",
+      howToPlay: "Cómo jugar",
+      fullscreen: "Pantalla",
+      close: "Listo",
+      activeWorld: "Activo",
+      activeStyle: "Activo",
+      currentSetup: "Mundo y estilo actual",
+      gameOverTitle: "Sin movimientos",
+      gameOverBody: "¡Gran partida! ¿Listo para superar tu récord?",
+      tryAgain: "Jugar de nuevo",
+      comboDouble: "¡DOBLE LÍNEA!",
+      comboTriple: "¡TRIPLE LÍNEA!",
+      comboMega: "¡MEGA COMBO ×{n}!",
+      cascadeCallout: "¡CASCADA ×{n}!",
+      gravityActivated: "¡OLA DE GRAVEDAD!",
+      bombBlast: "¡EXPLOSIÓN!",
+      missionDone: "¡Misión cumplida! +{xp} XP",
+      levelUpToast: "¡Nivel {n}! +{xp} XP",
+      ruleCards: [
+        { icon: "drag", title: "Arrastra piezas", text: "Coloca cualquiera de las 3 piezas en el tablero 10×10 sin girar." },
+        { icon: "clear", title: "Despeja líneas", text: "Completa filas o columnas enteras para subir tu multiplicador." },
+        { icon: "hold", title: "Altar de Reserva", text: "Guarda o intercambia una pieza en el espacio azul cuando quieras." },
+        { icon: "gem", title: "Joyas y niveles", text: "Despeja joyas brillantes para avanzar de nivel y cargar Gravedad." },
+        { icon: "gravity", title: "Carga de Gravedad", text: "Haz caer todos los bloques flotantes para crear cascadas enormes." },
+        { icon: "special", title: "Lianas y Bombas", text: "Las lianas sujetan bloques (despeja dos veces); las bombas explotan 3×3." }
+      ],
+      missionTypes: {
+        clear_lines: "Despeja {target} líneas",
+        collect_gems: "Recoge {target} joyas",
+        double_clear: "Despeja 2+ líneas a la vez ({target}×)",
+        use_gravity: "Usa Carga de Gravedad ({target}×)",
+        score_points: "Consigue {target} puntos",
+        clear_vines: "Despeja {target} bloques con lianas"
+      }
+    }
+  };
+
+  GB.t = function (lang, key, vars) {
+    const dict = GB.I18N[lang] || GB.I18N.ru;
+    let str = dict[key];
+    if (str === undefined) str = GB.I18N.en[key] || key;
+    if (typeof str === "string" && vars) {
+      for (const k in vars) {
+        str = str.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+      }
+    }
+    return str;
+  };
+})(window);

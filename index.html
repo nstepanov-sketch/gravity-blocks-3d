@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gravity Blocks 3D" />
+  <meta name="theme-color" content="#091326" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./assets/icon-512.png" />
+  <title>Gravity Blocks 3D — Команда Санти</title>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="worldBg"></div>
+  <div class="bg-vignette"></div>
+
+  <!-- Full-Viewport 5K WebGL2 PBR + UnrealBloomPass Stage -->
+  <div class="playfield-wrap">
+    <canvas id="playfield3d"></canvas>
+    <canvas id="calloutOverlay"></canvas>
+  </div>
+
+  <div class="app-shell">
+    <!-- Floating Translucent iOS Top Chrome -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="menuBtn" class="glass-btn" aria-label="Menu">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="15" y2="17"/></svg>
+          <span class="btn-label" data-i18n="menu">Меню</span>
+        </button>
+
+        <button id="worldsBtn" class="glass-btn accent-sky" aria-label="Worlds">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18Z"/></svg>
+          <span class="btn-label" data-i18n="worlds">Миры</span>
+          <span class="pill-count mono">12</span>
+        </button>
+
+        <button id="stylesBtn" class="glass-btn accent-violet" aria-label="Block Styles">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>
+          <span class="btn-label" data-i18n="styles">Блоки</span>
+          <span class="pill-count mono">8</span>
+        </button>
+
+        <div class="brand-pill" onclick="GB.app.openWorlds()">
+          <span class="logo-gem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 21 12 12 22 3 12 12 2Z" fill="url(#gemGrad)"/><path d="M12 2 16.5 12 12 22 7.5 12 12 2Z" fill="#fff" fill-opacity="0.34"/><defs><linearGradient id="gemGrad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#a5f3fc"/><stop offset="0.5" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs></svg>
+          </span>
+          <div class="brand-text">
+            <div id="headerTitle" class="game-title" data-i18n="gameTitle">Гравитация Блоков</div>
+            <div id="worldStyleSub" class="world-sub"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="xp-pill">
+          <span class="xp-label-text" data-i18n="xpLevel">Опыт</span>
+          <div id="xpLevelBadge" class="xp-ring mono">1</div>
+        </div>
+        <button id="fsBtn" class="glass-btn icon-only" aria-label="Fullscreen" title="Fullscreen">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-outer">
+      <section class="floating-stage" id="stoneFrame">
+        <!-- Sculpted iOS Obsidian-Glass Top HUD -->
+        <div class="hud-top">
+          <div class="hud-card level-panel">
+            <div class="level-meta">
+              <span id="levelLabel" class="level-title">Уровень 1</span>
+              <span id="xpShortLabel" class="xp-counter mono">0 XP</span>
+            </div>
+            <div class="level-bar-wrap">
+              <div id="levelBarFill" class="level-bar-fill"></div>
+              <div class="level-bar-content">
+                <svg class="gem-mini" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 21 12 12 22 3 12 12 2Z"/></svg>
+                <span id="levelBarText" class="level-bar-text">Ещё 10 до нового уровня</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-card score-panel">
+            <div class="score-head-row">
+              <span class="score-label" data-i18n="score">Счёт</span>
+              <span id="multBadge" class="mult-chip mono">×1</span>
+            </div>
+            <div id="scoreValue" class="score-value mono">0</div>
+          </div>
+        </div>
+
+        <div class="stage-spacer"></div>
+
+        <!-- Tactile 3D Arcade Bottom HUD -->
+        <div class="hud-bottom">
+          <button id="gravityBtn" class="gravity-btn">
+            <div class="gravity-row">
+              <span class="grav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+              </span>
+              <span id="gravityBtnLabel" class="gravity-label">Заряд гравитации</span>
+            </div>
+            <div class="charge-pips">
+              <div class="pip" id="pip0"><div class="pip-fill"></div></div>
+              <div class="pip" id="pip1"><div class="pip-fill"></div></div>
+              <div class="pip" id="pip2"><div class="pip-fill"></div></div>
+            </div>
+          </button>
+
+          <button id="missionsBtn" class="missions-btn">
+            <div class="missions-top">
+              <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <div class="missions-dots">
+                <div class="m-dot" id="mdot0"></div>
+                <div class="m-dot" id="mdot1"></div>
+                <div class="m-dot" id="mdot2"></div>
+              </div>
+            </div>
+            <span class="missions-label" data-i18n="missions">Задания</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Glass Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- 5-Star iOS Menu & Settings Sheet -->
+  <div id="menuModal" class="modal-backdrop">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h2 data-i18n="menu">Меню</h2>
+          <span class="modal-subtitle" data-i18n="subtitle">Команда Санти • 3D</span>
+        </div>
+        <button class="close-btn" onclick="GB.app.closeModals()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Hero Active World & Stats Card -->
+      <div id="menuHero" class="menu-hero">
+        <div class="menu-hero-scrim"></div>
+        <div class="menu-hero-body">
+          <div class="menu-hero-top">
+            <span class="hero-kicker" data-i18n="currentSetup">Текущий мир и стиль</span>
+            <span id="heroStyleTag" class="hero-style-badge">PBR</span>
+          </div>
+          <div id="heroWorldName" class="hero-world-name">Солнечные Острова</div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="hs-lbl" data-i18n="score">Счёт</span><strong id="heroScore" class="mono">0</strong></div>
+            <div class="hero-stat"><span class="hs-lbl" data-i18n="bestScore">Рекорд</span><strong id="heroBest" class="mono">0</strong></div>
+            <div class="hero-stat"><span class="hs-lbl" data-i18n="xpLevel">Опыт</span><strong id="heroLvl" class="mono">Lv 1</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Visual Showcase Pickers -->
+      <div class="quick-grid">
+        <button class="quick-tile sky" onclick="GB.app.openWorlds()">
+          <div class="qt-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18Z"/></svg>
+          </div>
+          <div class="qt-meta">
+            <div class="qt-title" data-i18n="worlds">Миры</div>
+            <div id="qtWorldName" class="qt-sub">12 миров</div>
+          </div>
+          <span class="qt-badge mono">12</span>
+        </button>
+
+        <button class="quick-tile violet" onclick="GB.app.openStyles()">
+          <div class="qt-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>
+          </div>
+          <div class="qt-meta">
+            <div class="qt-title" data-i18n="styles">Блоки</div>
+            <div id="qtStyleName" class="qt-sub">Кристалл</div>
+          </div>
+          <span class="qt-badge mono">8</span>
+        </button>
+      </div>
+
+      <!-- Grouped iOS Settings Surface -->
+      <div class="ios-group">
+        <div class="ios-row-block">
+          <div class="setting-title" data-i18n="language">Язык</div>
+          <div class="segmented" role="group">
+            <button class="seg-btn" data-lang="ru" onclick="GB.app.setLang('ru')"><span class="seg-code mono">RU</span>Русский</button>
+            <button class="seg-btn" data-lang="en" onclick="GB.app.setLang('en')"><span class="seg-code mono">EN</span>English</button>
+            <button class="seg-btn" data-lang="es" onclick="GB.app.setLang('es')"><span class="seg-code mono">ES</span>Español</button>
+          </div>
+        </div>
+
+        <div class="ios-divider"></div>
+
+        <div class="ios-row-inline" onclick="GB.app.toggleSfx()">
+          <div class="ios-row-left">
+            <span class="row-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </span>
+            <div>
+              <div class="row-title" data-i18n="sfx">Эффекты темы</div>
+              <div id="sfxPackSubtitle" class="row-sub">Хрусталь и камень</div>
+            </div>
+          </div>
+          <button id="sfxSwitch" class="ios-switch" type="button" aria-pressed="true"><span class="switch-knob"></span></button>
+        </div>
+
+        <div class="ios-divider"></div>
+
+        <div class="ios-row-block">
+          <div class="setting-title" data-i18n="music">Музыка</div>
+          <div class="segmented" role="group">
+            <button class="seg-btn" data-music-mode="cup" onclick="GB.app.setMusicMode('cup')">
+              <svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span data-i18n="musicCup">Оркестр</span>
+            </button>
+            <button class="seg-btn" data-music-mode="santi" onclick="GB.app.setMusicMode('santi')">
+              <svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-i18n="musicSanti">Санти</span>
+            </button>
+            <button class="seg-btn" data-music-mode="off" onclick="GB.app.setMusicMode('off')">
+              <svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M9 18V5l12-2v9"/><circle cx="6" cy="18" r="3"/></svg>
+              <span data-i18n="musicOff">Выкл</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary & Secondary Tactile Buttons -->
+      <div class="menu-actions">
+        <button class="action-btn primary" onclick="GB.app.closeModals()">
+          <svg class="ic-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span data-i18n="continueGame">Продолжить</span>
+        </button>
+        <div class="action-row-2">
+          <button class="action-btn secondary" onclick="GB.app.confirmNewGame()">
+            <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span data-i18n="newGame">Новая игра</span>
+          </button>
+          <button class="action-btn secondary" onclick="GB.app.openHowToPlay()">
+            <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i18n="howToPlay">Правила</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8-Style PBR Material & Theme SFX Picker Modal -->
+  <div id="stylesModal" class="modal-backdrop">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h2 data-i18n="chooseStyle">Стиль блоков и звуки</h2>
+          <span class="modal-subtitle" data-i18n="selectStyleHint">Выбери материал, дизайн и тематический звук</span>
+        </div>
+        <button class="close-btn" onclick="GB.app.closeModals()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="stylesGrid" class="styles-grid"></div>
+    </div>
+  </div>
+
+  <!-- Mario Kart-Style 12-World Grand Cup Selector Modal -->
+  <div id="worldsModal" class="modal-backdrop">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h2 data-i18n="chooseWorld">Миры и кубки</h2>
+          <span class="modal-subtitle" data-i18n="selectCup">12 миров в 3 кубках — как в Mario Kart</span>
+        </div>
+        <button class="close-btn" onclick="GB.app.closeModals()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cupTabs" class="cup-tabs"></div>
+      <div id="worldsGrid" class="worlds-grid"></div>
+    </div>
+  </div>
+
+  <!-- Missions Sheet -->
+  <div id="missionsModal" class="modal-backdrop">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h2 data-i18n="missions">Задания</h2>
+        </div>
+        <button class="close-btn" onclick="GB.app.closeModals()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="missionsList" class="missions-list"></div>
+      <button class="action-btn primary" onclick="GB.app.closeModals()" data-i18n="close">Готово</button>
+    </div>
+  </div>
+
+  <!-- Visual Illustrated How to Play Sheet -->
+  <div id="helpModal" class="modal-backdrop">
+    <div class="modal-card medium">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h2 data-i18n="howToPlay">Правила</h2>
+        </div>
+        <button class="close-btn" onclick="GB.app.closeModals()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="rulesGrid" class="rules-grid"></div>
+      <button class="action-btn primary" style="margin-top:16px;" onclick="GB.app.closeModals()" data-i18n="close">Готово</button>
+    </div>
+  </div>
+
+  <!-- Celebratory Game Over Sheet -->
+  <div id="gameOverModal" class="modal-backdrop">
+    <div class="modal-card narrow go-card">
+      <div class="go-emblem">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M32 6 58 32 32 58 6 32 32 6Z" fill="url(#goGem)"/>
+          <path d="M32 6 45 32 32 58 19 32 32 6Z" fill="#fff" fill-opacity="0.32"/>
+          <defs><linearGradient id="goGem" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#fde047"/><stop offset="0.5" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+        </svg>
+      </div>
+      <h2 id="goTitle" class="go-title"></h2>
+      <p id="goBody" class="go-body"></p>
+      <div class="go-stats">
+        <div class="go-stat"><span data-i18n="score">Счёт</span><strong id="goScoreVal" class="mono">0</strong></div>
+        <div class="go-stat"><span data-i18n="bestScore">Рекорд</span><strong id="goBestVal" class="mono">0</strong></div>
+        <div class="go-stat"><span data-i18n="xpLevel">Опыт</span><strong id="goLvlVal" class="mono">1</strong></div>
+      </div>
+      <button class="action-btn gold" onclick="GB.app.restartAfterGameOver()" data-i18n="tryAgain">Сыграть ещё раз</button>
+    </div>
+  </div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/worlds.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/gravity_3d.bundle.js"></script>
+</body>
+</html>

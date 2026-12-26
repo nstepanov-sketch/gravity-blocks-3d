@@ -1,0 +1,19 @@
+{
+  "name": "Gravity Blocks 3D — Команда Санти",
+  "short_name": "Gravity Blocks",
+  "description": "Classic 10x10 3D Gravity Blocks puzzle game with 12 worlds, 8 block styles, themed SFX, and Russian/English/Spanish languages.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070e1f",
+  "theme_color": "#070e1f",
+  "icons": [
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
