@@ -283,12 +283,6 @@
         placedCells.push({ r, c, colorIdx: piece.colorIdx });
       }
 
-      if (source === "hold") {
-        this.hold = null;
-      } else {
-        this.tray[trayIndex] = null;
-      }
-
       // Placement score
       const placePts = piece.cells.length * 2 * this.multiplier;
       this.score += placePts;
@@ -304,9 +298,18 @@
         this.dryStreak = 0;
       }
 
-      // Refill tray when all 3 tray pieces are placed
-      if (this.tray.every((p) => p === null)) {
-        this._refillTray();
+      // ORIGINAL GRAVITY BLOCKS RULE: Immediately refill the used slot from the top "Next" box!
+      const refilledSlot = source === "hold" ? -1 : trayIndex;
+      if (source === "hold") {
+        this.hold = this._spawnNextPiece();
+      } else {
+        this.tray[trayIndex] = this.hold || this._spawnNextPiece();
+        this.hold = this._spawnNextPiece();
+      }
+
+      // Ensure all 3 slots remain populated
+      for (let i = 0; i < 3; i++) {
+        if (!this.tray[i]) this.tray[i] = this._spawnNextPiece();
       }
 
       this._updateMission("score_points", clearResult.pointsEarned + placePts, true);
@@ -318,22 +321,20 @@
       return {
         placedCells,
         placePts,
+        refilledSlot,
         ...clearResult,
         gameOver: this.gameOver
       };
     }
 
-    _refillTray() {
+    _spawnNextPiece() {
       const emptyCount = this._countEmpty();
       const tight = emptyCount < 28;
-      this.tray = [
-        createPiece(this.level, tight),
-        createPiece(this.level, false),
-        createPiece(this.level, tight)
-      ];
-      // Guarantee at least 1 piece in the new tray can fit if the board isn't completely packed
-      if (this.tray.every((p) => !this.canFitAnywhere(p)) && emptyCount > 0) {
-        this.tray[0] = {
+      let next = createPiece(this.level, tight);
+      // If all 3 current tray pieces struggle to fit on a packed board, bias Next toward a helpful compact piece
+      const activeFit = this.tray.some((p) => p && this.canFitAnywhere(p));
+      if (!activeFit && emptyCount > 0 && !this.canFitAnywhere(next)) {
+        next = {
           uid: nextPieceUid++,
           shapeId: "dot",
           rows: 1,
@@ -341,6 +342,13 @@
           colorIdx: Math.floor(Math.random() * 3),
           cells: [{ r: 0, c: 0, gem: true, bomb: false, vine: 0 }]
         };
+      }
+      return next;
+    }
+
+    _refillTray() {
+      for (let i = 0; i < 3; i++) {
+        this.tray[i] = this._spawnNextPiece();
       }
     }
 

@@ -96,7 +96,7 @@
       multiplierLabel: "Множитель",
       score: "Счёт",
       bestScore: "Рекорд",
-      hold: "Запас",
+      hold: "Следующий",
       missions: "Задания",
       useGravityCharge: "Заряд гравитации",
       chargeGravityHint: "Собери алмазы для заряда",
@@ -138,7 +138,7 @@
       ruleCards: [
         { icon: "drag", title: "Ставь фигуры", text: "Перетаскивай любые из 3 фигур на поле 10×10 без вращения." },
         { icon: "clear", title: "Очищай линии", text: "Полные строки и столбцы исчезают, увеличивая множитель." },
-        { icon: "hold", title: "Слот «Запас»", text: "Отложи неудобную фигуру в синий алтарь и поменяй её в любой момент." },
+        { icon: "hold", title: "Очередь «Следующий»", text: "Как только ставишь фигуру, слот сразу пополняется следующей фигурой из верхнего синего окна!" },
         { icon: "gem", title: "Алмазы и уровни", text: "Очищай блоки с алмазами, чтобы повышать уровень и заряжать Гравитацию." },
         { icon: "gravity", title: "Заряд гравитации", text: "Обрушь все висящие блоки вниз золотой волной для мощных каскадов!" },
         { icon: "special", title: "Лозы и бомбы", text: "Лозы держат блок на месте (очисти дважды). Бомбы взрывают область 3×3!" }
@@ -167,7 +167,7 @@
       multiplierLabel: "Multiplier",
       score: "Score",
       bestScore: "Best",
-      hold: "Hold",
+      hold: "Next",
       missions: "Missions",
       useGravityCharge: "Gravity Charge",
       chargeGravityHint: "Collect jewels to charge",
@@ -209,7 +209,7 @@
       ruleCards: [
         { icon: "drag", title: "Drag & Drop", text: "Place any of the 3 pieces onto the 10×10 board (no rotation)." },
         { icon: "clear", title: "Clear Lines", text: "Fill full rows or columns to shatter blocks and climb your multiplier." },
-        { icon: "hold", title: "Hold Altar", text: "Stash or swap a piece in the glowing blue Hold slot anytime." },
+        { icon: "hold", title: "Instant Next Queue", text: "Whenever you place a piece, that slot immediately refills from the top sapphire Next box!" },
         { icon: "gem", title: "Collect Jewels", text: "Clear diamond blocks to fill the level bar and charge Gravity." },
         { icon: "gravity", title: "Gravity Wave", text: "Pull every floating block downward to spark chain-reaction cascades!" },
         { icon: "special", title: "Vines & Bombs", text: "Vines lock blocks in place (clear twice); Bombs blast a 3×3 zone!" }
@@ -238,7 +238,7 @@
       multiplierLabel: "Multiplicador",
       score: "Puntos",
       bestScore: "Récord",
-      hold: "Reserva",
+      hold: "Siguiente",
       missions: "Misiones",
       useGravityCharge: "Carga de Gravedad",
       chargeGravityHint: "Recoge joyas para cargar",
@@ -280,7 +280,7 @@
       ruleCards: [
         { icon: "drag", title: "Arrastra piezas", text: "Coloca cualquiera de las 3 piezas en el tablero 10×10 sin girar." },
         { icon: "clear", title: "Despeja líneas", text: "Completa filas o columnas enteras para subir tu multiplicador." },
-        { icon: "hold", title: "Altar de Reserva", text: "Guarda o intercambia una pieza en el espacio azul cuando quieras." },
+        { icon: "hold", title: "Cola «Siguiente»", text: "Cada vez que colocas una pieza, ese espacio se rellena al instante desde la ventana azul superior." },
         { icon: "gem", title: "Joyas y niveles", text: "Despeja joyas brillantes para avanzar de nivel y cargar Gravedad." },
         { icon: "gravity", title: "Carga de Gravedad", text: "Haz caer todos los bloques flotantes para crear cascadas enormes." },
         { icon: "special", title: "Lianas y Bombas", text: "Las lianas sujetan bloques (despeja dos veces); las bombas explotan 3×3." }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "gravity-blocks-3d-v4";
+const CACHE_NAME = "gravity-blocks-3d-v5";
 
 const CORE_ASSETS = [
   "./",
@@ -29,8 +29,30 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  // Let Range requests (audio streaming) go straight to network/cache cleanly
   if (event.request.headers.has("range")) return;
+
+  const url = new URL(event.request.url);
+  const isCode =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith("/");
+
+  if (isCode) {
+    event.respondWith(
+      fetch(event.request)
+        .then((resp) => {
+          if (resp && resp.status === 200 && resp.type === "basic") {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

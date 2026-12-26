@@ -37,20 +37,20 @@
       name: { ru: "Солнечные Острова", en: "Skyspring Meadows", es: "Praderas del Cielo" },
       tag: { ru: "Классика", en: "Classic", es: "Clásico" },
       motif: "aztec",
-      frameOuter: "#dbeafe",
-      frameMid: "#93c5fd",
-      frameDark: "#475569",
-      boardBg: "#253449",
-      boardCellA: "#2c3e57",
-      boardCellB: "#26364d",
-      sidebarBg: "#1e3a6e",
-      waveColor: "#fde047",
+      frameOuter: "#84a4b0",
+      frameMid: "#5b7d8b",
+      frameDark: "#243844",
+      boardBg: "#152033",
+      boardCellA: "#1f2e47",
+      boardCellB: "#19263c",
+      sidebarBg: "#112b5e",
+      waveColor: "#38bdf8",
       particleType: "sparkle",
-      particleColor: "rgba(255,255,255,0.7)",
+      particleColor: "rgba(255,255,255,0.75)",
       tiles: [
-        { top: "#a5f3fc", left: "#67e8f9", right: "#22d3ee", bottom: "#0891b2", face: "#67e8f9", rune: "#0e7490" },
-        { top: "#bbf7d0", left: "#86efac", right: "#4ade80", bottom: "#16a34a", face: "#86efac", rune: "#15803d" },
-        { top: "#bae6fd", left: "#7dd3fc", right: "#38bdf8", bottom: "#0284c7", face: "#7dd3fc", rune: "#0369a1" }
+        { top: "#86efac", left: "#4ade80", right: "#16a34a", bottom: "#14532d", face: "#22c55e", rune: "#052e16" },
+        { top: "#a5f3fc", left: "#22d3ee", right: "#0891b2", bottom: "#164e63", face: "#06b6d4", rune: "#083344" },
+        { top: "#7dd3fc", left: "#38bdf8", right: "#0284c7", bottom: "#0c4a6e", face: "#0ea5e9", rune: "#082f49" }
       ]
     },
     {
