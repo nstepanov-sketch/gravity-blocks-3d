@@ -1,16 +1,16 @@
-const CACHE_NAME = "gravity-blocks-3d-v5";
+const CACHE_NAME = "gravity-blocks-3d-v6";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=6",
   "./manifest.webmanifest",
   "./assets/icon-512.png",
-  "./assets/fonts/fonts.css",
-  "./js/i18n.js",
-  "./js/worlds.js",
-  "./js/engine.js",
-  "./js/gravity_3d.bundle.js"
+  "./assets/fonts/fonts.css?v=6",
+  "./js/i18n.js?v=6",
+  "./js/worlds.js?v=6",
+  "./js/engine.js?v=6",
+  "./js/gravity_3d.bundle.js?v=6"
 ];
 
 self.addEventListener("install", (event) => {
@@ -41,7 +41,7 @@ self.addEventListener("fetch", (event) => {
 
   if (isCode) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-cache" })
         .then((resp) => {
           if (resp && resp.status === 200 && resp.type === "basic") {
             const clone = resp.clone();

@@ -10,24 +10,13 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="512x512" href="./assets/icon-512.png" />
   <title>Gravity Blocks 3D — Команда Санти</title>
-  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div id="worldBg"></div>
-  <!-- Serene Drifting Parallax Sky Clouds (Relaxing Gravity Blocks Atmosphere!) -->
-  <div class="cloud-sky" aria-hidden="true">
-    <div class="cloud-bank cloud-bank-slow">
-      <div class="cloud-puff c1"></div>
-      <div class="cloud-puff c2"></div>
-      <div class="cloud-puff c3"></div>
-    </div>
-    <div class="cloud-bank cloud-bank-mid">
-      <div class="cloud-puff c4"></div>
-      <div class="cloud-puff c5"></div>
-      <div class="cloud-puff c6"></div>
-    </div>
-  </div>
+  <!-- 60fps Retina Volumetric Drifting Cumulus Sky Clouds -->
+  <canvas id="cloudCanvas" aria-hidden="true"></canvas>
   <div class="bg-vignette"></div>
 
   <!-- Full-Viewport 5K Native-MSAA WebGL2 PBR Stage -->
@@ -351,9 +340,9 @@
     </div>
   </div>
 
-  <script src="./js/i18n.js"></script>
-  <script src="./js/worlds.js"></script>
-  <script src="./js/engine.js"></script>
-  <script src="./js/gravity_3d.bundle.js"></script>
+  <script src="./js/i18n.js?v=6"></script>
+  <script src="./js/worlds.js?v=6"></script>
+  <script src="./js/engine.js?v=6"></script>
+  <script src="./js/gravity_3d.bundle.js?v=6"></script>
 </body>
 </html>

@@ -61,85 +61,14 @@ button {
   z-index: 0;
 }
 
-/* Relaxing Multi-Layer Drifting Parallax Sky Clouds */
-.cloud-sky {
+/* 60fps Retina Volumetric Moving Cumulus Sky Clouds */
+#cloudCanvas {
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 1;
-}
-
-.cloud-bank {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.cloud-bank-slow {
-  animation: cloudDriftSlow 72s linear infinite;
-}
-
-.cloud-bank-mid {
-  animation: cloudDriftMid 48s linear infinite;
-}
-
-.cloud-puff {
-  position: absolute;
-  border-radius: 999px;
-  background: radial-gradient(
-    ellipse at 50% 44%,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(232, 246, 255, 0.24) 44%,
-    rgba(210, 238, 255, 0) 74%
-  );
-  filter: blur(16px);
-}
-
-.cloud-puff::before,
-.cloud-puff::after {
-  content: "";
-  position: absolute;
-  border-radius: 999px;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(225, 244, 255, 0.16) 52%,
-    rgba(210, 238, 255, 0) 76%
-  );
-}
-
-.cloud-puff::before {
-  width: 62%;
-  height: 118%;
-  left: 14%;
-  top: -36%;
-}
-
-.cloud-puff::after {
-  width: 52%;
-  height: 98%;
-  right: 12%;
-  top: -22%;
-}
-
-.cloud-puff.c1 { width: 42vw; height: 15vh; top: 8%; left: -12%; opacity: 0.58; }
-.cloud-puff.c2 { width: 48vw; height: 18vh; top: 44%; left: 36%; opacity: 0.46; }
-.cloud-puff.c3 { width: 38vw; height: 14vh; top: 76%; left: 74%; opacity: 0.52; }
-.cloud-puff.c4 { width: 34vw; height: 12vh; top: 18%; left: 18%; opacity: 0.42; }
-.cloud-puff.c5 { width: 44vw; height: 16vh; top: 62%; left: -8%; opacity: 0.48; }
-.cloud-puff.c6 { width: 36vw; height: 13vh; top: 30%; left: 68%; opacity: 0.4; }
-
-@keyframes cloudDriftSlow {
-  0%   { transform: translate3d(-18vw, 0, 0); }
-  50%  { transform: translate3d(14vw, -1.2vh, 0); }
-  100% { transform: translate3d(-18vw, 0, 0); }
-}
-
-@keyframes cloudDriftMid {
-  0%   { transform: translate3d(16vw, 0.6vh, 0); }
-  50%  { transform: translate3d(-20vw, -0.8vh, 0); }
-  100% { transform: translate3d(16vw, 0.6vh, 0); }
 }
 
 .bg-vignette {

@@ -479,6 +479,8 @@
         linesCleared,
         fullRows,
         fullCols,
+        clearedRows: fullRows,
+        clearedCols: fullCols,
         clearedCells,
         bombBlasts,
         gemsCollected,
@@ -647,8 +649,10 @@
         this.gravityCharges = typeof d.gravityCharges === "number" ? d.gravityCharges : 1;
         this.gravityProgress = d.gravityProgress || 0;
         this.gameOver = !!d.gameOver;
-        this.hold = d.hold || null;
-        this.tray = Array.isArray(d.tray) && d.tray.length === 3 ? d.tray : [createPiece(this.level), createPiece(this.level), createPiece(this.level)];
+        this.hold = d.hold || this._spawnNextPiece();
+        this.tray = Array.isArray(d.tray) && d.tray.length === 3
+          ? d.tray.map((p) => p || this._spawnNextPiece())
+          : [this._spawnNextPiece(), this._spawnNextPiece(), this._spawnNextPiece()];
         this.missions = Array.isArray(d.missions) && d.missions.length === 3 ? d.missions : this.missions;
         this._checkGameOver();
         return true;
