@@ -1,16 +1,16 @@
-const CACHE_NAME = "gravity-blocks-3d-v6";
+const CACHE_NAME = "gravity-blocks-3d-v7";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=6",
+  "./styles.css?v=7",
   "./manifest.webmanifest",
   "./assets/icon-512.png",
-  "./assets/fonts/fonts.css?v=6",
-  "./js/i18n.js?v=6",
-  "./js/worlds.js?v=6",
-  "./js/engine.js?v=6",
-  "./js/gravity_3d.bundle.js?v=6"
+  "./assets/fonts/fonts.css?v=7",
+  "./js/i18n.js?v=7",
+  "./js/worlds.js?v=7",
+  "./js/engine.js?v=7",
+  "./js/gravity_3d.bundle.js?v=7"
 ];
 
 self.addEventListener("install", (event) => {

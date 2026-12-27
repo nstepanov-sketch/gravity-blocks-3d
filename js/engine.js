@@ -142,7 +142,7 @@
       this.bestScore = 0;
       this.xp = 0;
       this.xpLevel = 1;
-      this.resetGame(false);
+      this.resetGame(false, false);
     }
 
     levelGemTarget(lvl) {
@@ -153,7 +153,7 @@
       return 150 + (xpLvl - 1) * 100;
     }
 
-    resetGame(keepMeta = true) {
+    resetGame(keepMeta = true, persist = true) {
       if (!keepMeta) {
         this.bestScore = this.bestScore || 0;
         this.xp = this.xp || 0;
@@ -192,7 +192,7 @@
       for (let i = 0; i < 3; i++) {
         this.missions.push(createMission(0, this.missions.map((m) => m.type)));
       }
-      this.save();
+      if (persist) this.save();
     }
 
     _seedStarterBoard() {
